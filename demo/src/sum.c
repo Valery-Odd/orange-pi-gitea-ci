@@ -9,6 +9,13 @@ int main(int argc, char **argv) {
         return 2;
     }
 
+    for (const char *p = argv[1]; *p; p++) {
+        if (*p < '0' || *p > '9') {
+            fputs("Неверное число\n", stderr);
+            return 2;
+        }
+    }
+
     char *end;
     errno = 0;
     long n = strtol(argv[1], &end, 10);
