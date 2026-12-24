@@ -101,6 +101,10 @@ docker compose --profile ci stop
 
 Для возобновления: `docker compose --profile ci up -d`. Не удаляй тома, если нужны данные.
 
+## Резервная копия
+
+Перед обновлением можно сохранить данные Gitea с помощью `scripts/backup.sh`. [Как сделать копию](docs/backup.md).
+
 ## Файлы проекта
 
 - `compose.yaml` — Gitea и runner, ограничения ресурсов.
