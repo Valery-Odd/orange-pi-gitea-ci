@@ -1,0 +1,6 @@
+.env
+secrets/
+backups/
+reports/
+demo/dist/
+demo/build/

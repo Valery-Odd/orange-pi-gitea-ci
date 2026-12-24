@@ -1,0 +1,35 @@
+name: Native ARM64 pipeline
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-test-package:
+    runs-on: orange-arm64
+    timeout-minutes: 15
+    steps:
+      - name: Checkout trusted repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Prove native architecture
+        run: |
+          uname -m
+          test "$(uname -m)" = aarch64
+          node --version
+      - name: Build, test and package
+        run: make -j2 package
+      - name: Verify native binary and checksum
+        run: |
+          file dist/pi-health-linux-aarch64 | tee /tmp/file.txt
+          grep -q 'ARM aarch64' /tmp/file.txt
+          cd dist && sha256sum -c SHA256SUMS
+      - name: Upload compiled binary and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: pi-health-linux-arm64
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,33 @@
+log:
+  level: info
+runner:
+  file: /data/.runner
+  capacity: 1
+  timeout: 20m
+  shutdown_timeout: 90s
+  fetch_interval: 5s
+  fetch_interval_max: 20s
+  fetch_timeout: 5s
+  node_download: false
+  labels:
+    - orange-arm64:docker://orange-ci-toolchain:local
+cache:
+  enabled: true
+  dir: /data/cache
+  host: runner
+  port: 8088
+  retention: 72h
+  repo_size_limit: 256MB
+  size_limit: 512MB
+container:
+  network: orange-ci-net
+  privileged: false
+  options: '--cpus=3 --memory=1024m --memory-swap=1024m --pids-limit=256 --security-opt=no-new-privileges --log-driver=json-file --log-opt=max-size=5m --log-opt=max-file=2'
+  valid_volumes: []
+  docker_host: '-'
+  force_pull: false
+  force_rebuild: false
+  require_docker: true
+health_check:
+  enabled: true
+  min_free_disk_space_mb: 3072
