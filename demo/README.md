@@ -1,3 +1,12 @@
-# Native Orange Pi CI demo
+# Пример для CI
 
-A small dependency-free native program tests disk threshold semantics. `make package` builds, tests, and produces a stripped static binary plus SHA256. The Gitea workflow verifies that the actual runner and binary are ARM64 and uploads the result. A negative case returns exit code 1, invalid input returns 2, healthy input returns 0.
+Программа `sum` складывает целые числа от 1 до N. Например, для N = 10 результат равен 55, а для N = 1000 — 500500.
+
+```bash
+make
+./build/sum 1000
+make test
+make package
+```
+
+`make package` собирает программу, запускает тесты и сохраняет бинарник с контрольной суммой в `dist/`. Единственный CI-конвейер лежит в корне проекта: [math.yml](../.github/workflows/math.yml).

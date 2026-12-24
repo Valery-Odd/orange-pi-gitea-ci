@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Read-only sampling on the Orange Pi; stop with Ctrl+C.
+# Замер нагрузки на Orange Pi. Остановка через Ctrl+C.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 interval=${1:-5}
-[[ $interval =~ ^[1-9][0-9]*$ ]] || { echo 'Interval must be positive seconds' >&2; exit 1; }
+[[ $interval =~ ^[1-9][0-9]*$ ]] || { echo 'Интервал должен быть больше нуля' >&2; exit 1; }
 mkdir -p reports
 out=reports/$(date -u +%Y%m%dT%H%M%SZ).log
-printf 'Logging to %s\n' "$out"
+printf 'Запись в %s\n' "$out"
 {
   printf 'host=%s arch=%s kernel=%s\n' "$(hostname)" "$(uname -m)" "$(uname -r)"
-  printf 'Docker data root: '; docker info -f '{{.DockerRootDir}}'
+  printf 'Каталог Docker: '; docker info -f '{{.DockerRootDir}}'
   while :; do
     date -u +%FT%TZ
     awk '/^(MemTotal|MemAvailable|SwapTotal|SwapFree):/ {print}' /proc/meminfo

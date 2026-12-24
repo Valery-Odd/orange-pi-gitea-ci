@@ -1,0 +1,38 @@
+name: Проверка суммы (ARM64)
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  math:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Скачать код
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Проверить архитектуру
+        run: |
+          uname -m
+          test "$(uname -m)" = aarch64
+      - name: Собрать программу и запустить тесты
+        run: make -C demo -j2 package
+      - name: Посчитать сумму от 1 до 1000
+        run: |
+          result=$(./demo/build/sum 1000)
+          echo "Результат: $result"
+          test "$result" = 500500
+      - name: Проверить контрольную сумму
+        run: |
+          cd demo/dist
+          sha256sum -c SHA256SUMS
+      - name: Сохранить бинарник
+        uses: actions/upload-artifact@v4
+        with:
+          name: math-arm64
+          path: demo/dist/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,22 +1,21 @@
 #!/bin/sh
 set -eu
-bin=${1:-./build/pi-health}
+bin=${1:-./build/sum}
 check() {
-  expected=$1; expected_text=$2; input=$3
-  status=0
-  output=$("$bin" "$input" 2>&1) || status=$?
-  if [ "$status" -ne "$expected" ] || ! printf '%s\n' "$output" | grep -Fq "$expected_text"; then
-    printf 'FAIL input=%s expected=%s actual=%s output=%s\n' "$input" "$expected" "$status" "$output" >&2
+  actual=$("$bin" "$1")
+  if [ "$actual" != "$2" ]; then
+    echo "Ошибка: n=$1 ожидалось=$2 получено=$actual" >&2
     exit 1
   fi
-  printf 'PASS input=%s exit=%s\n' "$input" "$status"
+  echo "OK: n=$1 сумма=$actual"
 }
-check 1 'ALERT' 0
-check 1 'ALERT' 9
-check 0 'OK' 10
-check 0 'OK' 100
-check 2 'invalid' 101
-check 2 'invalid' -1
-check 2 'invalid' abc
-check 2 'invalid' 9x
-check 2 'usage' ''
+check 0 0
+check 10 55
+check 100 5050
+check 1000 500500
+check 1000000 500000500000
+if "$bin" -1 >/dev/null 2>&1; then
+  echo 'Ошибка: отрицательное число принято' >&2
+  exit 1
+fi
+echo 'OK: отрицательное число отклонено'

@@ -10,7 +10,7 @@ runner:
   fetch_timeout: 5s
   node_download: false
   labels:
-    - orange-arm64:docker://orange-ci-toolchain:local
+    - ubuntu-24.04-arm:docker://orange-ci-toolchain:local
 cache:
   enabled: true
   dir: /data/cache

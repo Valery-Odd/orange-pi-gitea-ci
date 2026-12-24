@@ -67,7 +67,7 @@ services:
       GITEA_INSTANCE_URL: http://${LAN_IP}:3000/
       GITEA_RUNNER_REGISTRATION_TOKEN_FILE: /run/secrets/runner-token
       GITEA_RUNNER_NAME: orange-pi-4-lts
-      GITEA_RUNNER_LABELS: orange-arm64:docker://orange-ci-toolchain:local
+      GITEA_RUNNER_LABELS: ubuntu-24.04-arm:docker://orange-ci-toolchain:local
       GITEA_MAX_REG_ATTEMPTS: "10"
       CONFIG_FILE: /config.yaml
       GOMAXPROCS: "1"
